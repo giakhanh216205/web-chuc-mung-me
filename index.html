@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đức Ngọc ♥ Hà Tuyên · 12.12.2026</title>
+  <meta name="claude:search" content="Trang web chúc mừng đám cưới dạng thiệp cưới trực tuyến, mở đầu bằng hiệu ứng sợi chỉ vàng vẽ thành hai chiếc nhẫn và nhẫn kim cương 3D trên nền đỏ đô có sao. Người xem cuộn qua thư chúc, ảnh cưới, cẩm nang vui, lịch ngày cưới với bộ đếm, album ảnh xòe, phong bì lời chúc và khung video, kèm nhạc nền. Còn gọi là thiệp cưới online, website đám cưới, quà chúc mừng.">
+  <meta name="description" content="Món quà nhỏ con gửi mẹ trong ngày cưới">
+  <meta name="theme-color" content="#14060f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+<!-- nền sao chung -->
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<!-- ===== MÀN CHỜ ===== -->
+<div id="gate" class="gate">
+  <div class="gate-inner">
+    <p class="eyebrow">Gửi mẹ Hà Tuyên</p>
+    <h1 class="gate-title">Con có một món quà nhỏ<br>cho mẹ</h1>
+    <button id="openBtn" class="btn-gold" type="button">
+      <span class="heart">♥</span> Mở quà
+    </button>
+    <p class="gate-note">(bật loa lên nha mẹ 🔊)</p>
+  </div>
+</div>
+
+<!-- nút nhạc -->
+<button id="musicBtn" class="music-btn" type="button" aria-label="Bật/tắt nhạc">
+  <span class="bars"><i></i><i></i><i></i><i></i></span>
+</button>
+<div class="progress" id="progress"></div>
+
+<main>
+  <!-- ===== BÌA ===== -->
+  <section id="bia" class="cover">
+    <div class="stage" id="stage">
+      <div class="glow" id="glow"></div>
+      <div class="spark" id="spark"></div>
+      <div class="flash" id="flash"></div>
+
+      <svg id="lineArt" class="line-art" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <filter id="neon" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="5" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <g filter="url(#neon)" fill="none" stroke="#f6dfa4" stroke-width="2.6" stroke-linecap="round">
+          <path class="draw" d="M -40 700 C 90 740, 170 650, 260 676 S 360 720, 378 600"/>
+          <ellipse class="draw" cx="452" cy="530" rx="106" ry="76" transform="rotate(-22 452 530)"/>
+          <ellipse class="draw" cx="452" cy="530" rx="86" ry="57" transform="rotate(-22 452 530)"/>
+          <ellipse class="draw" cx="560" cy="498" rx="106" ry="76" transform="rotate(-14 560 498)"/>
+          <ellipse class="draw" cx="560" cy="498" rx="86" ry="57" transform="rotate(-14 560 498)"/>
+          <path class="draw" d="M 640 560 C 700 620, 760 560, 830 590 S 960 640, 1060 600"/>
+        </g>
+        <circle id="pen" r="4" fill="#fff6dc" filter="url(#neon)" opacity="0"/>
+      </svg>
+
+      <div class="arch-wrap" id="archWrap">
+        <div class="arch"><img id="coverImg" alt="Ảnh cưới của mẹ và chú"></div>
+      </div>
+
+      <canvas id="ring3d" class="ring3d" aria-hidden="true"></canvas>
+
+      <div class="cover-title" id="coverTitle">
+        <p class="eyebrow small" id="eyebrowLine">Lễ thành hôn</p>
+        <h2 class="names" id="names">
+          <span class="nm" data-text="Đức Ngọc"></span>
+          <span class="amp" id="amp">&amp;</span>
+          <span class="nm" data-text="Hà Tuyên"></span>
+        </h2>
+        <div class="date-line" id="dateLine"><i></i><span>12 · 12 · 2026</span><i></i></div>
+      </div>
+
+      <div class="scroll-hint" id="scrollHint"><span>Kéo xuống nha mẹ</span><b></b></div>
+    </div>
+  </section>
+
+  <!-- ===== THƯ MỞ ĐẦU ===== -->
+  <section id="thu" class="paper letter-open">
+    <div class="wrap narrow">
+      <h3 class="script rv" style="--d:.1s">Mẹ Tuyên,</h3>
+      <p class="rv" style="--d:.2s">Hôm nay là ngày mẹ đẹp nhất. Con biết vậy, dù con không có mặt ở đó, nhưng bé gửi ảnh mẹ cho con rồi ạ.</p>
+      <p class="rv" style="--d:.3s">Hơi buồn khi hôm nay không thể dự đám cưới mẹ, nên con làm tặng mẹ trang web nhỏ này, thay cho cái ôm ấy.</p>
+      <p class="rv" style="--d:.4s">Mẹ cứ kéo xuống từ từ nhé. Mỗi phần là một điều con muốn nói với mẹ.</p>
+      <p class="sign rv" style="--d:.5s">— Con, Gia Khánh</p>
+      <div class="ornament rv" style="--d:.6s">❦</div>
+    </div>
+  </section>
+
+  <!-- ===== MẸ CỦA CON ===== -->
+  <section id="me" class="dark split">
+    <div class="wrap two">
+      <div class="col-text">
+        <p class="eyebrow gold rv">Gửi mẹ, người mẹ thứ 2 của con</p>
+        <h3 class="big words" data-words="Một người.|Một đời.|Một tình thương."></h3>
+        <p class="rv" style="--d:.5s">Cả đời mẹ lo cho người khác: lo cơm, lo áo, lo cho anh Phong và bé Huyền Trân từng chút một. Hôm nay đến lượt mẹ được nâng niu, được chiều chuộng, được làm cô dâu xinh nhất Đà Lạt.</p>
+        <p class="aside rv" style="--d:.65s">(Bé Huyền Trân xác nhận: xinh hơn cả hoa dã quỳ tháng 12.)</p>
+      </div>
+      <figure class="col-photo tall rv-photo">
+        <img id="meImg" alt="Mẹ trong ngày cưới">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== MỘT NHÀ ===== -->
+  <section id="nha" class="paper split">
+    <div class="wrap two reverse">
+      <figure class="col-photo frame-red rv-photo">
+        <img id="nhaImg" alt="Mẹ và chú bên chữ song hỷ">
+      </figure>
+      <div class="col-text">
+        <p class="eyebrow red rv">Lễ thành hôn</p>
+        <h3 class="big red words" data-words="Từ hai người,|thành một nhà."></h3>
+        <p class="rv" style="--d:.45s">Chúc mẹ và chú luôn nắm tay nhau thật chặt, qua những ngày nắng đẹp và cả những chiều mưa se lạnh của Đà Lạt.</p>
+        <p class="rv" style="--d:.55s">Chúc mẹ và chú lúc nào cũng có tiếng cười, có bữa cơm ấm và có người chờ nhau về.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CẨM NANG ===== -->
+  <section id="camnang" class="crimson">
+    <div class="wrap narrow">
+      <p class="eyebrow gold rv">Tài liệu mật · Chỉ dành cho chú Ngọc</p>
+      <h3 class="big light rv" style="--d:.1s">Cẩm nang chăm sóc mẹ</h3>
+      <div class="card-paper rv" style="--d:.2s">
+        <p class="card-sub">Phiên bản chính thức, số 01. Chú tích vào từng mục khi đã nắm vững nha.</p>
+        <ul class="checklist" id="checklist">
+          <li><button type="button"><span class="box"></span><span>Khen mẹ xinh mỗi ngày. <em>Liều dùng: sáng, trưa, tối, uống sau ăn.</em></span></button></li>
+          <li><button type="button"><span class="box"></span><span>Khi mẹ hỏi <q>Em mặc cái này đẹp không?</q>, đáp án đúng duy nhất là <q>Đẹp</q>. <em>Nghĩ quá 3 giây sẽ bị trừ điểm.</em></span></button></li>
+          <li><button type="button"><span class="box"></span><span>Mẹ nói <q>sao cũng được</q> nghĩa là… chưa được đâu ạ. <em>Chú hỏi lại thêm một lần cho chắc.</em></span></button></li>
+          <li><button type="button"><span class="box"></span><span>Đà Lạt lạnh, nhớ nhắc mẹ mặc áo ấm, uống nước ấm. <em>Chú cũng vậy nhé.</em></span></button></li>
+          <li><button type="button"><span class="box"></span><span>Thỉnh thoảng nhắc mẹ gọi cho con. <em>Kẻo mẹ vui quá quên mất đứa con ở xa.</em></span></button></li>
+        </ul>
+        <p class="pass" id="passMsg">Chú đã nắm vững toàn bộ cẩm nang. Chính thức được giao mẹ của con! 💍</p>
+        <div class="stamp-row">
+          <div class="stamp">Đã kiểm duyệt</div>
+          <p class="board">Ban kiểm duyệt:<br><b>Gia Khánh &amp; Huyền Trân</b></p>
+        </div>
+      </div>
+      <p class="serious rv" style="--d:.3s">Con cảm ơn chú vì đã đến bên mẹ. Mong chú sẽ luôn yêu thương mẹ cũng như thương bé như cách mẹ vẫn từng thương bé ạ.</p>
+    </div>
+  </section>
+
+  <!-- ===== NGÀY CHUNG ĐÔI ===== -->
+  <section id="ngay" class="paper">
+    <div class="wrap">
+      <p class="eyebrow red rv center">Ngày chung đôi</p>
+      <h3 class="big red center rv" style="--d:.1s">Thứ Bảy, 12 tháng 12</h3>
+      <div class="day-grid">
+        <div class="calendar rv" style="--d:.2s">
+          <div class="cal-head">Tháng 12 · 2026</div>
+          <div class="cal-days" id="calendar"></div>
+        </div>
+        <div class="venue rv" style="--d:.3s">
+          <p class="v-time">17 giờ 30 · Thứ Bảy</p>
+          <p class="v-date">12.12.2026</p>
+          <p class="v-lunar">(Nhằm ngày 04 tháng 11 năm Bính Ngọ)</p>
+          <p class="v-place">Nhà hàng Tâm Đắc</p>
+          <p class="v-addr">290 Phù Đổng Thiên Vương<br>P. Lâm Viên, Đà Lạt</p>
+        </div>
+      </div>
+      <div class="counter rv" style="--d:.2s">
+        <p class="c-label">Mẹ và chú đã về chung một nhà được</p>
+        <div class="c-nums" id="counter">
+          <div><b>0</b><span>ngày</span></div>
+          <div><b>0</b><span>giờ</span></div>
+          <div><b>0</b><span>phút</span></div>
+          <div><b>0</b><span>giây</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ALBUM ===== -->
+  <section id="album" class="dark">
+    <div class="wrap center">
+      <p class="eyebrow gold rv">Album</p>
+      <h3 class="big light words" data-words="Một cuốn phim|của riêng hai người."></h3>
+      <div class="fan" id="fan"></div>
+      <p class="hint rv">Chạm vào ảnh để xem lớn</p>
+    </div>
+  </section>
+
+  <!-- ===== LỜI CHÚC ===== -->
+  <section id="loichuc" class="paper">
+    <div class="wrap center">
+      <p class="eyebrow red rv">Lời chúc</p>
+      <h3 class="big red rv" style="--d:.1s">Những lá thư nhỏ</h3>
+      <p class="rv" style="--d:.2s">Mẹ bấm vào từng phong bì để mở nha.</p>
+      <div class="envelopes" id="envelopes"></div>
+
+      <div class="hug rv">
+        <button id="hugBtn" class="btn-red" type="button">🤗 Nhận một cái ôm từ xa</button>
+        <p id="hugMsg" class="hug-msg">&nbsp;</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VIDEO ===== -->
+  <section id="video" class="dark cinema">
+    <div class="wrap center">
+      <p class="eyebrow gold rv">Vài lời con muốn nói</p>
+      <h3 class="big light rv" style="--d:.1s">Một đoạn phim nhỏ</h3>
+      <div class="screen rv" style="--d:.2s">
+        <video id="wishVideo" controls playsinline preload="metadata"></video>
+        <div class="screen-wait" id="videoWait">
+          <span class="clap">🎬</span>
+          <p>Video đang được con quay…<br>mẹ đợi con xíu nha!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KẾT ===== -->
+  <section id="ket" class="ending">
+    <div class="wrap center">
+      <svg class="end-rings" viewBox="300 400 380 240" aria-hidden="true">
+        <g filter="url(#neon)" fill="none" stroke="#f6dfa4" stroke-width="2.6" stroke-linecap="round">
+          <ellipse class="draw2" cx="452" cy="530" rx="106" ry="76" transform="rotate(-22 452 530)"/>
+          <ellipse class="draw2" cx="452" cy="530" rx="86" ry="57" transform="rotate(-22 452 530)"/>
+          <ellipse class="draw2" cx="560" cy="498" rx="106" ry="76" transform="rotate(-14 560 498)"/>
+          <ellipse class="draw2" cx="560" cy="498" rx="86" ry="57" transform="rotate(-14 560 498)"/>
+        </g>
+      </svg>
+      <h3 class="big light rv">Chúc mẹ luôn hạnh phúc.</h3>
+      <p class="end-sign rv" style="--d:.35s">Gia Khánh &amp; Huyền Trân</p>
+      <p class="end-place rv" style="--d:.45s">Đà Lạt, ngày 12 tháng 12 năm 2026</p>
+      <button id="replayBtn" class="btn-ghost rv" style="--d:.55s" type="button">↺ Xem lại từ đầu</button>
+    </div>
+  </section>
+</main>
+
+<!-- hộp xem ảnh / đọc thư -->
+<div id="modal" class="modal" aria-hidden="true">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-body" id="modalBody"></div>
+  <button class="modal-x" data-close aria-label="Đóng">×</button>
+</div>
+
+<audio id="bgm" loop preload="auto"></audio>
+
+<script src="js/lib/three.min.js"></script>
+<script src="js/noi-dung.js"></script>
+<script src="js/ring3d.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
